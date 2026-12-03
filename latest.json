@@ -1,0 +1,12 @@
+{
+  "payload": {
+    "schema": 1,
+    "app_id": "almudir",
+    "version": "1.3.2",
+    "notes": "الإصدار الرسمي 1.3.2 - إضافة تحسينات التحديث",
+    "installer_url": "https://github.com/Abdulbasit-a/AlMudir-Releases/releases/download/v1.3.2/Al-Mudir-Setup-1.3.2.exe",
+    "sha256": "3e8a827772f943d6597a1bcb9dfd1cbd2a47dada5b19677b1834dde04a064357",
+    "size": 74043269
+  },
+  "signature": "AZ94Tj7TgMow4zn98EHRXN3iLGfYfoVx0skfU7V96QxXH8zYraTFdxFSb//eb2hmDAynEljPc9FjB+dYbnYPCw=="
+}
