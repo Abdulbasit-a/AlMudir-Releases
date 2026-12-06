@@ -2,11 +2,11 @@
   "payload": {
     "schema": 1,
     "app_id": "almudir",
-    "version": "1.4.0",
-    "notes": "الإصدار 1.4.0: الهوية البصرية الجديدة وتحسينات واجهات الاستخدام وتجربة العمل.",
-    "installer_url": "https://github.com/Abdulbasit-a/AlMudir-Releases/releases/download/v1.4.0/Al-Mudir-Setup-1.4.0.exe",
-    "sha256": "db0f4234ce003fdf02b2c90621747aed66ddba0ac6ca939c008c9ef1f4f730e4",
-    "size": 74452785
+    "version": "1.4.1",
+    "notes": "تحسين موثوقية التحديثات وإصلاحات في آلية تنزيلها والتحقق منها.",
+    "installer_url": "https://github.com/Abdulbasit-a/AlMudir-Releases/releases/download/v1.4.1/Al-Mudir-Setup-1.4.1.exe",
+    "sha256": "7efae323259480452d726bc11b6922d6f61586ca5d71ff6dfbb7abb4ffc4550a",
+    "size": 48721808
   },
-  "signature": "OXJpv8t8a91RHSjo7jE7BRJrdbONb/jxd3lbKlxb+od9UVLNYuhT629XgyPUxL3lSk5+984U0JZUEZZtl8Y7CA=="
+  "signature": "aLwimBQkYhbkDwrm5hyJK5D/9NKDJvI0PjuE092dEEZCncEkmG1mSoXBtLvJpxrb4FXW+Ph+fASA9ITivucqCg=="
 }
