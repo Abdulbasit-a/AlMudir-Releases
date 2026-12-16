@@ -2,11 +2,11 @@
   "payload": {
     "schema": 1,
     "app_id": "almudir",
-    "version": "1.4.1",
-    "notes": "تحسين موثوقية التحديثات وإصلاحات في آلية تنزيلها والتحقق منها.",
-    "installer_url": "https://github.com/Abdulbasit-a/AlMudir-Releases/releases/download/v1.4.1/Al-Mudir-Setup-1.4.1.exe",
-    "sha256": "7efae323259480452d726bc11b6922d6f61586ca5d71ff6dfbb7abb4ffc4550a",
-    "size": 48721808
+    "version": "1.4.2",
+    "notes": "تحسينات في إدارة العملاء وطلبات الشغل والفواتير، وإضافة دليل الاستخدام واتفاقية الاستخدام، وتحسين واجهة المثبّت والاستقرار.",
+    "installer_url": "https://github.com/Abdulbasit-a/AlMudir-Releases/releases/download/v1.4.2/Al-Mudir-Setup-1.4.2.exe",
+    "sha256": "ad9f60092b814ca4cadfc98cadab5f04d3c42f150a9e8667eebb4a9793aa2d24",
+    "size": 419583079
   },
-  "signature": "aLwimBQkYhbkDwrm5hyJK5D/9NKDJvI0PjuE092dEEZCncEkmG1mSoXBtLvJpxrb4FXW+Ph+fASA9ITivucqCg=="
+  "signature": "08V2XhxsLUNiYkXoDkU+B5rkrY8X1pIaYWa1gDqVPkBGrT4MVdiboklxsFl2GlPQM6fiZQ1UhOIQiPIvbnbeCw=="
 }
