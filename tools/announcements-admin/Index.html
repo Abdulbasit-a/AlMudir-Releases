@@ -41,7 +41,7 @@
   <section id="login" class="panel">
     <h2>دخول المشرف</h2>
     <label for="password">كلمة مرور الإدارة</label>
-    <input id="password" type="password" autocomplete="current-password">
+    <input id="password" type="password" autocomplete="current-password"><div id="loginError" class="status error hidden"></div>
     <div class="row" style="margin-top:14px"><button id="loginButton" class="primary">دخول</button></div>
   </section>
 
@@ -73,15 +73,23 @@
       .withSuccessHandler(onSuccess)
       .withFailureHandler(error => {
         const message = error && error.message ? error.message : String(error);
-        if ($('status')) status(message, 'error');
-        else alert(message);
-      })[name].apply(null, args);
+        $('loginButton').disabled = false;
+        $('saveButton').disabled = false;
+        if (!$('login').classList.contains('hidden')) {
+          $('loginError').textContent = message;
+          $('loginError').classList.remove('hidden');
+        } else {
+          status(message, 'error');
+        }
+      })[name](...args);
   }
 
   $('loginButton').addEventListener('click', () => {
     const value = $('password').value;
     if (!value) return;
     $('loginButton').disabled = true;
+    $('loginError').textContent = '';
+    $('loginError').classList.add('hidden');
     callServer('getAnnouncements', [value], feed => {
       adminPassword = value;
       $('login').classList.add('hidden');
@@ -217,8 +225,10 @@
     reader.onload = () => {
       const base64 = String(reader.result).split(',')[1] || '';
       status('جارٍ رفع الصورة…');
+      const itemId = items[index].id;
       callServer('uploadAnnouncementImage', [adminPassword, file.name, base64], result => {
-        items[index].imageUrl = result.imageUrl;
+        const target = items.find(item => item.id === itemId);
+        if (target) target.imageUrl = result.imageUrl;
         renderItems();
         status('تم رفع الصورة وربطها بالإعلان.', 'success');
       });
