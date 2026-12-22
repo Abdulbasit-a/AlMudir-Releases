@@ -171,12 +171,8 @@ function githubHeaders_() {
 }
 
 function isAllowedImageUrl_(value) {
-  try {
-    const uri = new URL(value);
-    return uri.protocol === 'https:' &&
-      uri.hostname === 'raw.githubusercontent.com' &&
-      uri.pathname.startsWith('/' + RELEASE_OWNER + '/' + RELEASE_REPO + '/' + RELEASE_BRANCH + '/' + IMAGE_FOLDER + '/');
-  } catch (_) {
-    return false;
-  }
+  const prefix = 'https://raw.githubusercontent.com/' + RELEASE_OWNER + '/' +
+    RELEASE_REPO + '/' + RELEASE_BRANCH + '/' + IMAGE_FOLDER + '/';
+  return String(value || '').startsWith(prefix) &&
+    /^https:\/\/raw\.githubusercontent\.com\/Abdulbasit-a\/AlMudir-Releases\/main\/announcements\/[A-Za-z0-9._-]+$/.test(String(value));
 }
