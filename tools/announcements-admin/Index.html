@@ -173,7 +173,7 @@
       check.className = 'check';
       const active = document.createElement('input');
       active.type = 'checkbox';
-      active.checked = item.isActive === true;
+      active.checked = item.isActive !== false;
       active.addEventListener('change', () => {
         item.isActive = active.checked;
         heading.textContent = item.title || 'إعلان جديد';
