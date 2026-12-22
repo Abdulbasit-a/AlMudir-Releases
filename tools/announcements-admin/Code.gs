@@ -29,8 +29,11 @@ function saveAnnouncements(password, items) {
     throw new Error('عدد الإعلانات غير صالح؛ الحد الأقصى 100 إعلان.');
   }
 
+  const seenIds = {};
   const normalized = items.map(function (item) {
     const id = String(item.id || '').trim();
+    if (seenIds[id]) throw new Error('معرّف إعلان مكرر.');
+    seenIds[id] = true;
     const title = String(item.title || '').trim();
     const message = String(item.message || '').trim();
     const publishedAt = String(item.publishedAt || '').trim();
@@ -85,6 +88,7 @@ function uploadAnnouncementImage(password, fileName, base64Data) {
   }
   const bytes = Utilities.base64Decode(encoded);
   if (!bytes.length || bytes.length > MAX_IMAGE_BYTES) throw new Error('حجم الصورة غير صالح.');
+  if (!isValidImageBytes_(bytes, extMatch[1])) throw new Error('محتوى الملف لا يطابق صيغة الصورة المختارة.');
 
   const stem = original.replace(/\.[^.]+$/, '')
     .replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'announcement';
@@ -175,4 +179,21 @@ function isAllowedImageUrl_(value) {
     RELEASE_REPO + '/' + RELEASE_BRANCH + '/' + IMAGE_FOLDER + '/';
   return String(value || '').startsWith(prefix) &&
     /^https:\/\/raw\.githubusercontent\.com\/Abdulbasit-a\/AlMudir-Releases\/main\/announcements\/[A-Za-z0-9._-]+$/.test(String(value));
+}
+
+function isValidImageBytes_(bytes, extension) {
+  const byte = index => bytes[index] & 0xff;
+  if (extension === 'png') {
+    return bytes.length >= 8 && [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]
+      .every((value, index) => byte(index) === value);
+  }
+  if (extension === 'jpg' || extension === 'jpeg') {
+    return bytes.length >= 3 && byte(0) === 0xff && byte(1) === 0xd8 && byte(2) === 0xff;
+  }
+  if (extension === 'webp') {
+    const riff = String.fromCharCode(byte(0), byte(1), byte(2), byte(3));
+    const webp = String.fromCharCode(byte(8), byte(9), byte(10), byte(11));
+    return bytes.length >= 12 && riff === 'RIFF' && webp === 'WEBP';
+  }
+  return false;
 }
