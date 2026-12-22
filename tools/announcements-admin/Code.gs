@@ -51,7 +51,7 @@ function saveAnnouncements(password, items) {
       message: message,
       imageUrl: imageUrl,
       publishedAt: publishedAt || Utilities.formatDate(new Date(), 'Africa/Khartoum', 'yyyy-MM-dd'),
-      isActive: item.isActive === true
+      isActive: item.isActive !== false
     };
   });
 
