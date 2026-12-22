@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <style>
+    :root { color-scheme: light; font-family: Tahoma, Arial, sans-serif; }
+    body { margin:0; background:#f4f6f8; color:#1f2937; }
+    header { background:#142d4e; color:white; padding:20px 24px; }
+    header h1 { margin:0 0 6px; font-size:22px; }
+    header p { margin:0; color:#d7e1ee; }
+    main { max-width:980px; margin:24px auto; padding:0 16px 40px; }
+    .panel { background:white; border:1px solid #dce2e8; border-radius:12px; padding:18px; margin-bottom:16px; }
+    .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    label { display:block; font-weight:700; margin:12px 0 6px; }
+    input, textarea { box-sizing:border-box; width:100%; padding:10px 12px; border:1px solid #cbd5df; border-radius:8px; font:inherit; }
+    textarea { min-height:110px; resize:vertical; }
+    .field { flex:1 1 260px; min-width:220px; }
+    button { border:0; border-radius:8px; padding:10px 16px; font:inherit; font-weight:700; cursor:pointer; background:#e7edf4; color:#18334f; }
+    button.primary { background:#1d5d91; color:white; }
+    button.danger { background:#fae8e8; color:#9b1c1c; }
+    button:disabled { opacity:.55; cursor:wait; }
+    .item { border:1px solid #dce2e8; border-radius:10px; padding:16px; margin:12px 0; }
+    .item h3 { margin:0; }
+    .muted { color:#64748b; font-size:13px; }
+    .status { padding:10px 12px; border-radius:8px; margin:12px 0; background:#eef2f7; white-space:pre-wrap; }
+    .status.error { background:#fff0f0; color:#9b1c1c; }
+    .status.success { background:#eaf7ef; color:#17643a; }
+    .check { display:flex; gap:8px; align-items:center; margin-top:12px; }
+    .check input { width:auto; }
+    .hidden { display:none; }
+    @media(max-width:600px) { header { padding:18px; } .field { min-width:100%; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>لوحة إدارة إعلانات فريق همسة</h1>
+  <p>إدارة الإعلانات المنشورة والمسودات والصور — النشر يحدّث الملف الذي يقرأه برنامج المُدير.</p>
+</header>
+<main>
+  <section id="login" class="panel">
+    <h2>دخول المشرف</h2>
+    <label for="password">كلمة مرور الإدارة</label>
+    <input id="password" type="password" autocomplete="current-password">
+    <div class="row" style="margin-top:14px"><button id="loginButton" class="primary">دخول</button></div>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <div><h2 style="margin:0">الإعلانات</h2><div id="feedInfo" class="muted"></div></div>
+        <div class="row"><button id="addButton" class="primary">إعلان جديد</button><button id="logoutButton">خروج</button></div>
+      </div>
+      <div id="status" class="status">جارٍ تحميل الإعلانات…</div>
+      <div id="items"></div>
+      <button id="saveButton" class="primary">حفظ ونشر التغييرات</button>
+    </div>
+  </section>
+</main>
+<script>
+  let adminPassword = '';
+  let items = [];
+  const $ = id => document.getElementById(id);
+
+  function status(message, kind) {
+    const el = $('status');
+    el.textContent = message;
+    el.className = 'status' + (kind ? ' ' + kind : '');
+  }
+
+  function callServer(name, args, onSuccess) {
+    google.script.run
+      .withSuccessHandler(onSuccess)
+      .withFailureHandler(error => {
+        const message = error && error.message ? error.message : String(error);
+        if ($('status')) status(message, 'error');
+        else alert(message);
+      })[name].apply(null, args);
+  }
+
+  $('loginButton').addEventListener('click', () => {
+    const value = $('password').value;
+    if (!value) return;
+    $('loginButton').disabled = true;
+    callServer('getAnnouncements', [value], feed => {
+      adminPassword = value;
+      $('login').classList.add('hidden');
+      $('dashboard').classList.remove('hidden');
+      $('feedInfo').textContent = 'آخر تحديث: ' + (feed.updatedAt || 'لم يُنشر بعد');
+      items = Array.isArray(feed.items) ? feed.items : [];
+      renderItems();
+      status('تم تحميل الإعلانات.', 'success');
+      $('loginButton').disabled = false;
+      $('password').value = '';
+    });
+  });
+
+  $('password').addEventListener('keydown', event => {
+    if (event.key === 'Enter') $('loginButton').click();
+  });
+
+  $('logoutButton').addEventListener('click', () => {
+    adminPassword = '';
+    items = [];
+    $('dashboard').classList.add('hidden');
+    $('login').classList.remove('hidden');
+  });
+
+  $('addButton').addEventListener('click', () => {
+    items.unshift({
+      id: 'ann-' + Date.now(),
+      title: '',
+      message: '',
+      imageUrl: '',
+      publishedAt: new Date().toISOString().slice(0, 10),
+      isActive: false
+    });
+    renderItems();
+  });
+
+  $('saveButton').addEventListener('click', () => {
+    const button = $('saveButton');
+    button.disabled = true;
+    status('جارٍ حفظ التغييرات في مستودع الإصدارات…');
+    callServer('saveAnnouncements', [adminPassword, items], result => {
+      $('feedInfo').textContent = 'آخر تحديث: ' + result.updatedAt + ' — عدد الإعلانات: ' + result.count;
+      status('تم الحفظ بنجاح. ستظهر الإعلانات المنشورة للعملاء بعد تحديث الصفحة أو خلال خمس دقائق.', 'success');
+      button.disabled = false;
+    });
+  });
+
+  function renderItems() {
+    const host = $('items');
+    host.replaceChildren();
+    if (!items.length) {
+      const empty = document.createElement('p');
+      empty.className = 'muted';
+      empty.textContent = 'لا توجد إعلانات. أضف إعلاناً جديداً للبدء.';
+      host.appendChild(empty);
+      return;
+    }
+    items.forEach((item, index) => {
+      const card = document.createElement('article');
+      card.className = 'item';
+
+      const heading = document.createElement('h3');
+      heading.textContent = item.title || 'إعلان جديد';
+      card.appendChild(heading);
+
+      const title = makeField('العنوان', 'text', item.title, value => item.title = value);
+      const message = makeField('نص الإعلان', 'textarea', item.message, value => item.message = value);
+      const date = makeField('تاريخ النشر', 'date', item.publishedAt, value => item.publishedAt = value);
+      const image = makeField('رابط الصورة (اختياري)', 'url', item.imageUrl, value => item.imageUrl = value);
+      card.append(title, message, date, image);
+
+      const fileLabel = document.createElement('label');
+      fileLabel.textContent = 'رفع صورة جديدة';
+      const file = document.createElement('input');
+      file.type = 'file';
+      file.accept = '.png,.jpg,.jpeg,.webp';
+      file.addEventListener('change', () => uploadImage(file, index));
+      card.append(fileLabel, file);
+
+      const check = document.createElement('label');
+      check.className = 'check';
+      const active = document.createElement('input');
+      active.type = 'checkbox';
+      active.checked = item.isActive === true;
+      active.addEventListener('change', () => {
+        item.isActive = active.checked;
+        heading.textContent = item.title || 'إعلان جديد';
+      });
+      const checkText = document.createElement('span');
+      checkText.textContent = 'منشور للعملاء';
+      check.append(active, checkText);
+      card.appendChild(check);
+
+      const remove = document.createElement('button');
+      remove.className = 'danger';
+      remove.textContent = 'حذف من القائمة';
+      remove.addEventListener('click', () => {
+        if (!confirm('حذف هذا الإعلان من ملف النشر؟')) return;
+        items.splice(index, 1);
+        renderItems();
+      });
+      const footer = document.createElement('div');
+      footer.className = 'row';
+      footer.style.marginTop = '14px';
+      footer.appendChild(remove);
+      card.appendChild(footer);
+      host.appendChild(card);
+    });
+  }
+
+  function makeField(labelText, type, value, setter) {
+    const wrap = document.createElement('div');
+    wrap.className = 'field';
+    const label = document.createElement('label');
+    label.textContent = labelText;
+    const input = type === 'textarea' ? document.createElement('textarea') : document.createElement('input');
+    if (type !== 'textarea') input.type = type;
+    input.value = value || '';
+    input.addEventListener('input', () => setter(input.value));
+    wrap.append(label, input);
+    return wrap;
+  }
+
+  function uploadImage(fileInput, index) {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    if (file.size > 4 * 1024 * 1024) {
+      status('حجم الصورة يجب ألا يتجاوز 4 ميجابايت.', 'error');
+      fileInput.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const base64 = String(reader.result).split(',')[1] || '';
+      status('جارٍ رفع الصورة…');
+      callServer('uploadAnnouncementImage', [adminPassword, file.name, base64], result => {
+        items[index].imageUrl = result.imageUrl;
+        renderItems();
+        status('تم رفع الصورة وربطها بالإعلان.', 'success');
+      });
+    };
+    reader.readAsDataURL(file);
+  }
+</script>
+</body>
+</html>
