@@ -24,13 +24,17 @@ function login(password) {
     throw new Error("لم يكتمل إعداد اللوحة. أضف ADMIN_PASSWORD وGITHUB_TOKEN في Script Properties.");
   }
   const cache = CacheService.getScriptCache();
-  const attempts = Number(cache.get("login-failures") || "0");
-  if (attempts >= 8) throw new Error("تم إيقاف محاولات الدخول مؤقتاً. حاول بعد 15 دقيقة.");
-  if (typeof password !== "string" || password.length < 1 || password !== expected) {
-    cache.put("login-failures", String(attempts + 1), 900);
+  const candidate = typeof password === "string" ? password : "";
+  const attemptKey = "login-failures:" + Utilities.base64EncodeWebSafe(
+    Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, candidate)
+  );
+  const attempts = Number(cache.get(attemptKey) || "0");
+  if (attempts >= 8) throw new Error("تم إيقاف تكرار كلمة المرور هذه مؤقتاً. حاول بعد 15 دقيقة.");
+  if (!candidate || candidate !== expected) {
+    cache.put(attemptKey, String(attempts + 1), 900);
     throw new Error("كلمة المرور غير صحيحة.");
   }
-  cache.remove("login-failures");
+  cache.remove(attemptKey);
   const session = Utilities.getUuid().replace(/-/g, "") + Utilities.getUuid().replace(/-/g, "");
   cache.put("admin-session:" + session, "1", SESSION_TTL_SECONDS);
   return { session: session, expiresIn: SESSION_TTL_SECONDS };
