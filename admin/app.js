@@ -161,7 +161,7 @@ async function uploadMedia(file, id) {
   const limit = type === "video" ? MAX_VIDEO : MAX_IMAGE;
   if (file.size <= 0 || file.size > limit) throw new Error(type === "video" ? "حجم الفيديو يجب ألا يتجاوز 20 MB." : "حجم الصورة أو GIF يجب ألا يتجاوز 5 MB.");
   if (type === "video" && file.type && file.type !== "video/mp4") throw new Error("الفيديو المدعوم حالياً MP4 فقط.");
-  const path = "announcements/" + id + "-" + safeName(file.name);
+  const path = "announcements/" + id + "-" + crypto.randomUUID().slice(0, 8) + "-" + safeName(file.name);
   const bytes = new Uint8Array(await file.arrayBuffer());
   const uploaded = await api("/repos/" + OWNER + "/" + REPO + "/contents/" + path.split("/").map(encodeURIComponent).join("/"), {
     method: "PUT", headers: { "Content-Type": "application/json" },
