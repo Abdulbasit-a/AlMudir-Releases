@@ -122,8 +122,11 @@ function validateFeed_(feed) {
     }
     ids[item.id] = true;
     const mediaUrl = item.mediaUrl || item.imageUrl || "";
-    if (mediaUrl && mediaUrl.indexOf(RAW_ROOT + "announcements/") !== 0) {
-      throw new Error("رابط الوسائط يجب أن يكون من مجلد announcements في مستودع الإعلانات.");
+    if (mediaUrl && !/^https:\/\/raw\\.githubusercontent\\.com\/Abdulbasit-a\/AlMudir-Releases\/main\/announcements\/[a-zA-Z0-9._-]+$/.test(mediaUrl)) {
+      throw new Error("رابط الوسائط يجب أن يكون ملفاً مباشراً داخل مجلد announcements في مستودع الإعلانات.");
+    }
+    if (item.mediaType && !["image", "gif", "video"].includes(item.mediaType)) {
+      throw new Error("نوع الوسائط غير مدعوم.");
     }
   });
 }
