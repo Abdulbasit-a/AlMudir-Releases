@@ -7,7 +7,7 @@ const FEED_PATH = "announcements.json";
 const RAW_ROOT = "https://raw.githubusercontent.com/Abdulbasit-a/AlMudir-Releases/main/";
 const API_ROOT = "https://api.github.com";
 const MAX_IMAGE = 5 * 1024 * 1024;
-const MAX_VIDEO = 20 * 1024 * 1024;
+const MAX_VIDEO = 15 * 1024 * 1024;
 
 let token = "";
 let feed = { schema: 1, updatedAt: "", items: [] };
@@ -159,7 +159,7 @@ async function uploadMedia(file, id) {
   const type = mediaTypeFor(file);
   if (!type) throw new Error("صيغة الملف غير مدعومة. استخدم PNG أو JPG أو WEBP أو GIF أو MP4.");
   const limit = type === "video" ? MAX_VIDEO : MAX_IMAGE;
-  if (file.size <= 0 || file.size > limit) throw new Error(type === "video" ? "حجم الفيديو يجب ألا يتجاوز 20 MB." : "حجم الصورة أو GIF يجب ألا يتجاوز 5 MB.");
+  if (file.size <= 0 || file.size > limit) throw new Error(type === "video" ? "حجم الفيديو يجب ألا يتجاوز 15 MB." : "حجم الصورة أو GIF يجب ألا يتجاوز 5 MB.");
   if (type === "video" && file.type && file.type !== "video/mp4") throw new Error("الفيديو المدعوم حالياً MP4 فقط.");
   const path = "announcements/" + id + "-" + crypto.randomUUID().slice(0, 8) + "-" + safeName(file.name);
   const bytes = new Uint8Array(await file.arrayBuffer());
