@@ -1,5 +1,16 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-21",
-  "items": []
+  "updatedAt": "2026-12-24",
+  "items": [
+    {
+      "id": "announcement-ed8338657ac84445a52bccd7c9312eb9",
+      "title": "\u0644\u062A\u0644\u0627",
+      "message": "\u0644\u0627\u062A\u0627\u0627",
+      "publishedAt": "2026-12-24",
+      "isActive": true,
+      "imageUrl": "",
+      "mediaUrl": "",
+      "mediaType": ""
+    }
+  ]
 }
