@@ -7,7 +7,7 @@
       "title": "\u0625\u0639\u0644\u0627\u0646 \u062A\u062C\u0631\u064A\u0628\u064A \u0642\u062F\u064A\u0645",
       "message": "\u062A\u0645 \u0625\u064A\u0642\u0627\u0641 \u0647\u0630\u0627 \u0627\u0644\u0625\u0639\u0644\u0627\u0646 \u0627\u0644\u0642\u062F\u064A\u0645.",
       "publishedAt": "2026-12-24",
-      "isActive": false,
+      "isActive": true,
       "imageUrl": "",
       "mediaUrl": "",
       "mediaType": "",
@@ -17,7 +17,7 @@
       "actionLabel": "",
       "actionUrl": "",
       "expiresAt": "",
-      "isFeatured": false
+      "isFeatured": true
     },
     {
       "id": "announcement-660d0f8be0f24e5ca8cd58dfc4ab21db",
