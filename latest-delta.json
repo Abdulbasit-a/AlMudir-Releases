@@ -1,0 +1,62 @@
+{
+  "payload": {
+    "schema": 1,
+    "app_id": "almudir",
+    "kind": "file-delta",
+    "from_version": "1.4.7",
+    "to_version": "1.4.8",
+    "archive_sha256": "fa17f4da3e3d3e353bc3d46b1d1bd4b128285ca058aadfc4b6863e293614e6cf",
+    "archive_size": 6682995,
+    "package_url": "https://github.com/Abdulbasit-a/AlMudir-Releases/releases/download/v1.4.8/Al-Mudir-Delta-1.4.7-to-1.4.8.zip",
+    "helper_sha256": "bb5daba01471cfbe18efa40fd887a73ff89827589bc97ed61c6e2c936363f40e",
+    "files": [
+      {
+        "path": "AlMudir.App.deps.json",
+        "size": 36495,
+        "sha256": "5784108d9da29571cf43dabb0ac8c97b50903b2c1114602a17350f27f517169f"
+      },
+      {
+        "path": "AlMudir.App.dll",
+        "size": 1067008,
+        "sha256": "6d5762aa2793462db093b418f59bd821e7f5d26063f289b6626ed2c9469bde6e"
+      },
+      {
+        "path": "AlMudir.App.exe",
+        "size": 192000,
+        "sha256": "11cbfe0e65e45160cdf4bf733c32f73dbd4a2afe6b8f1e660f7611a4165ef632"
+      },
+      {
+        "path": "AlMudir.App.pdb",
+        "size": 244932,
+        "sha256": "31151695a989ebf27495cd3defae8df217a4a6e31f33fa20c0ebc80398e5113b"
+      },
+      {
+        "path": "AlMudir.Core.dll",
+        "size": 236032,
+        "sha256": "55dfc712c95d828ed16cca25abf210666e5bb11aae34a330f9a962153d82eae8"
+      },
+      {
+        "path": "AlMudir.Core.pdb",
+        "size": 58444,
+        "sha256": "31cfa1fbf8449a34874b5a47367f2dfd40e39202b24a68c936544763cadd30a3"
+      },
+      {
+        "path": "AlMudirBackend.exe",
+        "size": 5504429,
+        "sha256": "632b199fb3ca50a4709ee6de16afd99c500f2a50706a02dc3ab886682d40f1cb"
+      },
+      {
+        "path": "_internal/app/bridge/server.py",
+        "size": 79012,
+        "sha256": "7900090f381d5ea30a52a7b16bb6a5889d8d087a5468e3f006cfe44e9effc984"
+      },
+      {
+        "path": "_internal/base_library.zip",
+        "size": 1333717,
+        "sha256": "c90684b8cb2375dd7afe6448a934b27f1990046bd8495028a4782a7a0ff1f906"
+      }
+    ],
+    "delete": []
+  },
+  "signature": "VVC9jpI9fO1D4N/Ylit8L5HiLO7R7gVHgHgL0Z1zXJJ8ZUWQEno7aR64vyUFHTTHaY9z4c0wsVwp0HXhkR1kDQ=="
+}
