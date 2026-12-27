@@ -3,60 +3,50 @@
     "schema": 1,
     "app_id": "almudir",
     "kind": "file-delta",
-    "from_version": "1.4.7",
-    "to_version": "1.4.8",
-    "archive_sha256": "fa17f4da3e3d3e353bc3d46b1d1bd4b128285ca058aadfc4b6863e293614e6cf",
-    "archive_size": 6682995,
-    "package_url": "https://github.com/Abdulbasit-a/AlMudir-Releases/releases/download/v1.4.8/Al-Mudir-Delta-1.4.7-to-1.4.8.zip",
-    "helper_sha256": "bb5daba01471cfbe18efa40fd887a73ff89827589bc97ed61c6e2c936363f40e",
+    "from_version": "1.4.9",
+    "to_version": "1.5.0",
+    "archive_sha256": "210ba7d830007c10f404afa4b2e59951d10971ad37f53f7b5acb3a1560f8f619",
+    "archive_size": 6650100,
+    "package_url": "https://github.com/Abdulbasit-a/AlMudir-Releases/releases/download/v1.5.0/Al-Mudir-Delta-1.4.9-to-1.5.0.zip",
+    "helper_sha256": "305ddc5eeb59ebcc7c648588d1ee8713ff53badc745bb5354dc37a8903d5d2dc",
     "files": [
       {
         "path": "AlMudir.App.deps.json",
         "size": 36495,
-        "sha256": "5784108d9da29571cf43dabb0ac8c97b50903b2c1114602a17350f27f517169f"
+        "sha256": "8b978c7c5c6d7552802a16d2d343219cabbe3936b2e97953ac4d4c2ddcf2f4be"
       },
       {
         "path": "AlMudir.App.dll",
-        "size": 1067008,
-        "sha256": "6d5762aa2793462db093b418f59bd821e7f5d26063f289b6626ed2c9469bde6e"
+        "size": 1070080,
+        "sha256": "c640a99dc8930e22a2cb84ce17879583dade07379cb05f8f13abaad5648e496e"
       },
       {
         "path": "AlMudir.App.exe",
         "size": 192000,
-        "sha256": "11cbfe0e65e45160cdf4bf733c32f73dbd4a2afe6b8f1e660f7611a4165ef632"
+        "sha256": "5d5fd9c7c8b097f8d6151c6be2355dfbb5283a780e1f86f4d936768a836d7951"
       },
       {
         "path": "AlMudir.App.pdb",
-        "size": 244932,
-        "sha256": "31151695a989ebf27495cd3defae8df217a4a6e31f33fa20c0ebc80398e5113b"
+        "size": 246292,
+        "sha256": "dc53df57832590325916c5bcb38991597801701e962b00ba6ad38e39d6217476"
       },
       {
         "path": "AlMudir.Core.dll",
-        "size": 236032,
-        "sha256": "55dfc712c95d828ed16cca25abf210666e5bb11aae34a330f9a962153d82eae8"
-      },
-      {
-        "path": "AlMudir.Core.pdb",
-        "size": 58444,
-        "sha256": "31cfa1fbf8449a34874b5a47367f2dfd40e39202b24a68c936544763cadd30a3"
+        "size": 238080,
+        "sha256": "8439730515e3b3781dbb73a950fd4de4caecbd8b12b7d9f3e30dcc6d6cc9dcad"
       },
       {
         "path": "AlMudirBackend.exe",
-        "size": 5504429,
-        "sha256": "632b199fb3ca50a4709ee6de16afd99c500f2a50706a02dc3ab886682d40f1cb"
-      },
-      {
-        "path": "_internal/app/bridge/server.py",
-        "size": 79012,
-        "sha256": "7900090f381d5ea30a52a7b16bb6a5889d8d087a5468e3f006cfe44e9effc984"
+        "size": 5507922,
+        "sha256": "5b8acb501af32015b2da4b55f97e3b99772f5bebff4ea1bb3d602e4afdf45b1e"
       },
       {
         "path": "_internal/base_library.zip",
         "size": 1333717,
-        "sha256": "c90684b8cb2375dd7afe6448a934b27f1990046bd8495028a4782a7a0ff1f906"
+        "sha256": "5cf79ae4a889fdb11cd1089046b15f2f6ab2965c66378f503c1d73b5e365e1b1"
       }
     ],
     "delete": []
   },
-  "signature": "0QCYDmizkVvlJ+bZF2vlkIPFsLKsbFJyHQeiV1xFBJqsdx9D6RWXklpkY/HwypZkiwGF4lBdwJASO9JJHMzcCA=="
+  "signature": "gvA46832UZZHoHKBy8jJkAFwFzY1Oh+XmKzW0wIQZUpGx+dghp6OQCNidDMM42M0ge65CoIacaXAJHb5HLUsCw=="
 }
