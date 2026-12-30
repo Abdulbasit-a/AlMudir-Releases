@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-30",
   "items": [
     {
       "id": "announcement-ed8338657ac84445a52bccd7c9312eb9",
@@ -92,7 +92,7 @@
       "title": "\u062A\u062D\u062F\u064A\u062B\u0627\u062A",
       "message": "\u062A\u062D\u062F\u064A\u062B \u062C\u062F\u064A\u062F",
       "publishedAt": "2026-12-25",
-      "isActive": true,
+      "isActive": false,
       "imageUrl": "",
       "mediaUrl": "https://raw.githubusercontent.com/Abdulbasit-a/AlMudir-Releases/main/announcements/announcement-6543c009df3247f08ca67e072034ba52-cfbd2d312194496fa3bf22f2ec5e5a05---SUNG-JINWOO.mp4",
       "mediaType": "video",
